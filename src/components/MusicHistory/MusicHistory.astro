@@ -20,7 +20,7 @@ const history = filterRepeats(
 ---
 
 <style>
-    ul#spotifyHistory {
+    ul#musicHistory {
         width: calc(100% - 16px);
         margin: 0 auto;
 
@@ -57,7 +57,7 @@ const history = filterRepeats(
         overflow: hidden;
     }
 
-    #spotifyHistory > li {
+    #musicHistory > li {
         margin: 0 8px;
     }
 
@@ -85,7 +85,7 @@ const history = filterRepeats(
 
 <h2>What I've been listening to</h2>
 <div class="scroll-wrapper">
-    <ul id="spotifyHistory">
+    <ul id="musicHistory">
         {history.map((track) => (
             <li>
                 <TrackCard
@@ -94,7 +94,7 @@ const history = filterRepeats(
                     artistName={track.artistName}
                     coverImageUrl={track.image.url}
                     playingNow={track.playingNow}
-                    playedAt={track.timestampMs}
+                    timestampMs={track.timestampMs}
                     image={track.image}
                 />
             </li>
@@ -108,7 +108,7 @@ const history = filterRepeats(
     let mouseDown = false;
     let startX: number = 0;
     let scrollLeft: number = 0;
-    const slider: HTMLUListElement = document.getElementById("spotifyHistory")! as HTMLUListElement;
+    const slider: HTMLUListElement = document.getElementById("musicHistory")! as HTMLUListElement;
 
     const startDragging = (e: MouseEvent) => {
         mouseDown = true;
@@ -134,7 +134,7 @@ const history = filterRepeats(
     slider.addEventListener("mouseup", stopDragging, false);
     slider.addEventListener("mouseleave", stopDragging, false);
 
-    const container = document.getElementById("spotifyHistory") as HTMLUListElement;
+    const container = document.getElementById("musicHistory") as HTMLUListElement;
     const fadeLeft = document.querySelector(".fade-left")! as HTMLDivElement;
     const fadeRight = document.querySelector(".fade-right")! as HTMLDivElement;
 

@@ -1,5 +1,5 @@
 <style>
-    .spotifyTrackCard > div.placeholder {
+    .musicTrackCard > div.placeholder {
         margin: 0 auto;
         /* border-radius: 8px; */
         width: 120px;
@@ -8,7 +8,7 @@
         pointer-events: none;
     }
     /* Background */
-    .spotifyTrackCard {
+    .musicTrackCard {
         --stc-border-length: 48px;
         --stc-border-width: 4px;
         --stc-border-color: var(--accent-secondary-06);
@@ -42,7 +42,7 @@
         background-repeat: no-repeat;
     }
 
-    .spotifyTrackCard {
+    .musicTrackCard {
         position: relative;
         width: 250px;
         margin: 0.5em;
@@ -57,7 +57,7 @@
         user-select: none; /* Standard */
     }
 
-    .spotifyTrackCard > img {
+    .musicTrackCard > img {
         margin: 0 auto;
         pointer-events: none;
 
@@ -66,8 +66,8 @@
         background-color: var(--placeholder-background-color);
     }
 
-    .spotifyTrackCard > div > h3,
-    .spotifyTrackCard > div > p {
+    .musicTrackCard > div > h3,
+    .musicTrackCard > div > p {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -76,7 +76,7 @@
         color: var(--light-text-color);
     }
 
-    .spotifyTrackCard > p {
+    .musicTrackCard > p {
         position: absolute;
         top: 0px;
         right: 16px;
@@ -84,12 +84,12 @@
         font-size: 0.8em;
     }
 
-    .spotifyTrackCard > img.loaded {
+    .musicTrackCard > img.loaded {
         visibility: visible;
     }
 </style>
 
-<div class="spotifyTrackCard">
+<div class="musicTrackCard">
     <div class="placeholder"></div>
     <div>
         <h3>...</h3>

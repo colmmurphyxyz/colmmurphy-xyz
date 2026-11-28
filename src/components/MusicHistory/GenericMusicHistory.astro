@@ -3,7 +3,7 @@ import GenericTrackCard from "./GenericTrackCard.astro";
 ---
 
 <style>
-    ul#spotifyHistory {
+    ul#musicHistory {
         width: calc(100% - 16px);
         margin: 0 auto;
 
@@ -40,7 +40,7 @@ import GenericTrackCard from "./GenericTrackCard.astro";
         overflow: hidden;
     }
 
-    #spotifyHistory > li {
+    #musicHistory > li {
         margin: 0 8px;
     }
 
@@ -67,7 +67,7 @@ import GenericTrackCard from "./GenericTrackCard.astro";
 </style>
 
 <h2>What I've been listening to</h2>
-<ul id="spotifyHistory">
+<ul id="musicHistory">
     {[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map((_) => (
         <li>
             <GenericTrackCard />
