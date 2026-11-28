@@ -1,8 +1,6 @@
 ---
 import { getFastFetchLogo, getFastFetchText } from "../../api/fastfetch/fastfetch-api";
 
-export const prerender = false;
-
 const [logoHtml, textHtml] = await Promise.all([getFastFetchLogo(), getFastFetchText()]);
 ---
 
