@@ -12,8 +12,8 @@
         "astro": "astro",
         "build": "astro build",
         "dev": "astro dev",
-        "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check",
+        "fmt": "prettier --write src/",
+        "fmt:check": "prettier --check src/",
         "lint": "eslint src/",
         "preview": "astro preview"
     },
@@ -25,7 +25,8 @@
     "devDependencies": {
         "eslint": "10.16.0",
         "eslint-plugin-astro": "3.2.2",
-        "oxfmt": "0.70.0",
+        "prettier": "3.10.1",
+        "prettier-plugin-astro": "1.1.2",
         "typescript-eslint": "8.74.0"
     }
 }

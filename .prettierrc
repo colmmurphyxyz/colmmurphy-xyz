@@ -1,0 +1,11 @@
+{
+    "$schema": "https://www.schemastore.org/prettierrc.json",
+    "plugins": ["prettier-plugin-astro"],
+    "overrides": [{ "files": "*.astro", "options": { "parser": "astro" } }],
+    "printWidth": 100,
+    "semi": true,
+    "singleQuote": false,
+    "tabWidth": 4,
+    "trailingComma": "es5",
+    "arrowParens": "always"
+}
