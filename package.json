@@ -9,12 +9,13 @@
     },
     "type": "module",
     "scripts": {
+        "astro": "astro",
+        "build": "astro build",
         "dev": "astro dev",
         "fmt": "oxfmt",
         "fmt:check": "oxfmt --check",
-        "build": "astro build",
-        "preview": "astro preview",
-        "astro": "astro"
+        "lint": "eslint src/",
+        "preview": "astro preview"
     },
     "dependencies": {
         "@astrojs/node": "11.1.6",

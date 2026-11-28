@@ -12,7 +12,18 @@ export default defineConfig([
     ...tseslint.config(
         {
             files: ["src/**/*.{ts,tsx,mts,cts}"],
-            extends: [tseslint.configs.recommended]
+            extends: [tseslint.configs.recommended],
+            rules: {
+                "@typescript-eslint/no-unused-vars": [
+                    "error",
+                    {
+                        varsIgnorePattern: "^_$",
+                        argsIgnorePattern: "^_$",
+                        caughtErrorsIgnorePattern: "^_$",
+                        destructuredArrayIgnorePattern: "^_$",
+                    },
+                ],
+            },
         },
     ),
 ])
