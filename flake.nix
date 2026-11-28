@@ -37,7 +37,6 @@
 
           buildInputs = [
             nodejs
-            pkgs.nodePackages.npm
           ];
 
           src = self;
