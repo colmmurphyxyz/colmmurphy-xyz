@@ -3,10 +3,7 @@ import { getFastFetchLogo, getFastFetchText } from "../../api/fastfetch/fastfetc
 
 export const prerender = false;
 
-const [logoHtml, textHtml] = await Promise.all([
-    getFastFetchLogo(),
-    getFastFetchText(),
-]);
+const [logoHtml, textHtml] = await Promise.all([getFastFetchLogo(), getFastFetchText()]);
 ---
 
 <style is:global>

@@ -1,31 +1,30 @@
 <style>
-  footer {
-    padding: 1em;
-  }
-  footer > p {
-    text-align: center;
-    font-size: 0.8em;
-    color: var(--light-gray);
-  }
+    footer {
+        padding: 1em;
+    }
+    footer > p {
+        text-align: center;
+        font-size: 0.8em;
+        color: var(--light-gray);
+    }
 </style>
 
 <footer>
-  <p>Copyright &copy; 2026 Colm Murphy</p>
+    <p>Copyright &copy; 2026 Colm Murphy</p>
 
-  <script>
-    import { postVisit } from "../../api/visits/visits-api";
-    const { default: FingerprintJS } =
-      await import("@fingerprintjs/fingerprintjs");
+    <script>
+        import { postVisit } from "../../api/visits/visits-api";
+        const { default: FingerprintJS } = await import("@fingerprintjs/fingerprintjs");
 
-    function logPageVisit() {
-      const url = window.location.toString();
-      FingerprintJS.load()
-        .then((agent) => agent.get())
-        .then((it) => {
-          postVisit({ url, fingerprint: it.visitorId });
-        });
-    }
+        function logPageVisit() {
+            const url = window.location.toString();
+            FingerprintJS.load()
+                .then((agent) => agent.get())
+                .then((it) => {
+                    postVisit({ url, fingerprint: it.visitorId });
+                });
+        }
 
-    requestIdleCallback(logPageVisit);
-  </script>
+        requestIdleCallback(logPageVisit);
+    </script>
 </footer>

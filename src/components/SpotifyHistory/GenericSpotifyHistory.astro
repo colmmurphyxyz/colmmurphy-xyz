@@ -64,16 +64,13 @@ import GenericSpotifyTrackCard from "./GenericSpotifyTrackCard.astro";
         right: 0;
         background: linear-gradient(to left, #000, transparent);
     }
-
 </style>
 
 <h2>What I've been listening to</h2>
 <ul id="spotifyHistory">
-    {
-        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map(_ => (
-            <li>
-                <GenericSpotifyTrackCard/>
-            </li>
-        ))
-    }
+    {[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map((_) => (
+        <li>
+            <GenericSpotifyTrackCard />
+        </li>
+    ))}
 </ul>

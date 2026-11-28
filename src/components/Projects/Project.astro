@@ -1,12 +1,13 @@
 ---
 export interface Props {
-    imageUrl?: string,
-    imageAlt?: string,
-    title: string,
+    imageUrl?: string;
+    imageAlt?: string;
+    title: string;
 }
 
-const { imageUrl, imageAlt, title } = Astro.props
+const { imageUrl, imageAlt, title } = Astro.props;
 ---
+
 <style>
     div {
         padding: 8px;
@@ -27,7 +28,7 @@ const { imageUrl, imageAlt, title } = Astro.props
 
 <div>
     <h3>{title}</h3>
-    <hr>
+    <hr />
     <slot class="project-body" />
     <slot name="end" />
 </div>

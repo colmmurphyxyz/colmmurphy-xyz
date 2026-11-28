@@ -15,36 +15,37 @@ function filterRepeats<T>(arr: T[], eq: (a: T, b: T) => boolean): T[] {
     return filtered;
 }
 
-const imageSizePrecedence: Record<LastFMImagePreview['size'], number> = {
-    "large": 1,
-    "extralarge": 2,
-    "medium": 3,
-    "small": 4
-
-}
+const imageSizePrecedence: Record<LastFMImagePreview["size"], number> = {
+    large: 1,
+    extralarge: 2,
+    medium: 3,
+    small: 4,
+};
 
 const getImageUrl = (track: LastFMTrack): string | null => {
-    let bestPrecedence = Number.MAX_SAFE_INTEGER
-    let bestYet: string | null = null
+    let bestPrecedence = Number.MAX_SAFE_INTEGER;
+    let bestYet: string | null = null;
 
     for (const image of track.images) {
         if (!image.url) {
             continue;
         }
-        const precedence = imageSizePrecedence[image.size] ?? Number.MAX_SAFE_INTEGER
+        const precedence = imageSizePrecedence[image.size] ?? Number.MAX_SAFE_INTEGER;
         if (precedence <= bestPrecedence) {
             bestPrecedence = precedence;
-            bestYet = image.url
+            bestYet = image.url;
         }
     }
 
     return bestYet;
-}
+};
 
 const tracks = await getRecentTracks(30);
 const history = filterRepeats(tracks.recentTracks, (a, b) => {
-    return a.albumName === b.albumName && a.artistName === b.artistName && a.trackName === b.trackName
-})
+    return (
+        a.albumName === b.albumName && a.artistName === b.artistName && a.trackName === b.trackName
+    );
+});
 ---
 
 <style>
@@ -109,33 +110,30 @@ const history = filterRepeats(tracks.recentTracks, (a, b) => {
         right: 0;
         background: linear-gradient(to left, #000, transparent);
     }
-
 </style>
 
 <h2>What I've been listening to (LASTFM)</h2>
 <div class="scroll-wrapper">
     <ul id="spotifyHistory">
-            {
-            history.map((track) => {
-                let playedAt: string | number | undefined = undefined;
-                if (track.playingNow) {
-                    playedAt = ''
-                } else if (track.timestampMs) {
-                    playedAt = track.timestampMs * 1000
-                }
-                return (
-                    <li>
-                        <SpotifyTrackCard
-                            track={track}
-                            trackName={track.trackName}
-                            artistName={track.artistName}
-                            coverImageUrl={getImageUrl(track)}
-                            playedAt={playedAt}
-                        />
-                    </li>
-                )
-            })
-        }
+        {history.map((track) => {
+            let playedAt: string | number | undefined = undefined;
+            if (track.playingNow) {
+                playedAt = "";
+            } else if (track.timestampMs) {
+                playedAt = track.timestampMs * 1000;
+            }
+            return (
+                <li>
+                    <SpotifyTrackCard
+                        track={track}
+                        trackName={track.trackName}
+                        artistName={track.artistName}
+                        coverImageUrl={getImageUrl(track)}
+                        playedAt={playedAt}
+                    />
+                </li>
+            );
+        })}
     </ul>
     <div class="fade fade-left" />
     <div class="fade fade-right" />
@@ -151,39 +149,39 @@ const history = filterRepeats(tracks.recentTracks, (a, b) => {
         mouseDown = true;
         startX = e.pageX - slider.offsetLeft;
         scrollLeft = slider.scrollLeft;
-    }
+    };
 
     const stopDragging = (_: MouseEvent) => {
         mouseDown = false;
-    }
+    };
 
     const move = (e: MouseEvent) => {
         e.preventDefault();
         if (!mouseDown) return;
         const x = e.pageX - slider.offsetLeft;
         const scroll = x - startX;
-        slider.scrollLeft = scrollLeft - scroll
-    }
+        slider.scrollLeft = scrollLeft - scroll;
+    };
 
     // Add the event listeners
-    slider.addEventListener('mousemove', move, false);
-    slider.addEventListener('mousedown', startDragging, false);
-    slider.addEventListener('mouseup', stopDragging, false);
-    slider.addEventListener('mouseleave', stopDragging, false);
+    slider.addEventListener("mousemove", move, false);
+    slider.addEventListener("mousedown", startDragging, false);
+    slider.addEventListener("mouseup", stopDragging, false);
+    slider.addEventListener("mouseleave", stopDragging, false);
 
-    const container = document.getElementById('spotifyHistory') as HTMLUListElement;
-    const fadeLeft = document.querySelector('.fade-left')! as HTMLDivElement;
-    const fadeRight = document.querySelector('.fade-right')! as HTMLDivElement  ;
+    const container = document.getElementById("spotifyHistory") as HTMLUListElement;
+    const fadeLeft = document.querySelector(".fade-left")! as HTMLDivElement;
+    const fadeRight = document.querySelector(".fade-right")! as HTMLDivElement;
 
     function updateFades() {
         const maxScroll = container.scrollWidth - container.clientWidth;
-    
-        fadeLeft.style.opacity = container.scrollLeft > 0 ? '1' : '0';
-        fadeRight.style.opacity = container.scrollLeft < maxScroll ? '1' : '0';
+
+        fadeLeft.style.opacity = container.scrollLeft > 0 ? "1" : "0";
+        fadeRight.style.opacity = container.scrollLeft < maxScroll ? "1" : "0";
     }
 
-    container.addEventListener('scroll', updateFades);
-    window.addEventListener('resize', updateFades);
+    container.addEventListener("scroll", updateFades);
+    window.addEventListener("resize", updateFades);
 
     // Run on load
     updateFades();

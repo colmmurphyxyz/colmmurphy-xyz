@@ -8,7 +8,7 @@ import ProjectButton from "./ProjectButton/ProjectButton.astro";
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-        justify-content: center; 
+        justify-content: center;
 
         list-style-type: none;
         padding: 0;
@@ -112,9 +112,8 @@ import ProjectButton from "./ProjectButton/ProjectButton.astro";
         <li>
             <Project class:list={["project"]} title="My Website">
                 <p>
-                    My personal website (this one). Created with <a
-                        href="https://astro.build">Astro</a
-                    > and Typescript. Hosted with NixOS.
+                    My personal website (this one). Created with{" "}
+                    <a href="https://astro.build">Astro</a> and Typescript. Hosted with NixOS.
                 </p>
                 <ul slot="end" class="project-end">
                     <li>
@@ -129,15 +128,12 @@ import ProjectButton from "./ProjectButton/ProjectButton.astro";
         <li>
             <Project title="Pseudo-Code Compiler">
                 <p>
-                    My Final-Year Project was to develop a runtime environment
-                    for pseudocode, as defined in
-                    <a
-                        href="https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
-                        >Introduction To Algorithms</a
-                    > by <em
-                        >Thomas H. Cormen, Charles E. Leiserson, Ronald L.
-                        Rivest</em
-                    > and
+                    My Final-Year Project was to develop a runtime environment for pseudocode, as
+                    defined in
+                    <a href="https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/">
+                        Introduction To Algorithms
+                    </a>{" "}
+                    by <em>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest</em> and
                     <i>Clifford Stein</i>.
                 </p>
                 <ul slot="end" class="project-end">
@@ -159,10 +155,9 @@ import ProjectButton from "./ProjectButton/ProjectButton.astro";
         <li>
             <Project title="Sands of Orisis">
                 <p>
-                    A top-down real-time strategy game developed in Godot 4 for
-                    a university group project. Developed in eight weeks by a
-                    team of 4 students. Featuring real-time networked
-                    multiplayer.
+                    A top-down real-time strategy game developed in Godot 4 for a university group
+                    project. Developed in eight weeks by a team of 4 students. Featuring real-time
+                    networked multiplayer.
                 </p>
                 <ul slot="end" class="project-end">
                     <li>
@@ -194,23 +189,25 @@ import ProjectButton from "./ProjectButton/ProjectButton.astro";
         </li>
         <li>
             <Project title="Klaasssify">
+                <p>JavaFX desktop Application to visualise your music taste in a novel format.</p>
                 <p>
-                    JavaFX desktop Application to visualise your music taste in
-                    a novel format.
-                </p>
-                <p>
-                    Integrates with the Spotify API to aggregate your listening
-                    history and retrieve your favourite artists. Represents your
-                    favourite artists as vertices of a graph, with edges
-                    connecting similar artists. Implements force simulation
+                    Integrates with the Spotify API to aggregate your listening history and retrieve
+                    your favourite artists. Represents your favourite artists as vertices of a
+                    graph, with edges connecting similar artists. Implements force simulation
                     algorithms to optimally render a graph to the user.
                 </p>
                 <ul slot="end" class="project-end">
                     <li>
-                        <ProjectButton destinationUrl="https://github.com/benshorten72/cs3500-team36-server" label="Server" />
+                        <ProjectButton
+                            destinationUrl="https://github.com/benshorten72/cs3500-team36-server"
+                            label="Server"
+                        />
                     </li>
                     <li>
-                        <ProjectButton destinationUrl="https://github.com/colmmurphyxyz/cs3500-team36-client" label="Client" />
+                        <ProjectButton
+                            destinationUrl="https://github.com/colmmurphyxyz/cs3500-team36-client"
+                            label="Client"
+                        />
                     </li>
                 </ul>
             </Project>

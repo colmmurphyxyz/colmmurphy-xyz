@@ -2,21 +2,20 @@
 export const prerender = false;
 import { timeAgo } from "./time-formatting";
 
-const getCoverAlt = (name: string, artist: string): string =>
-    `Cover art for ${name} by ${artist}`;
+const getCoverAlt = (name: string, artist: string): string => `Cover art for ${name} by ${artist}`;
 
 const getPlayedTimeString = (time: typeof playedAt): string => {
     if (typeof time === "number") {
-        return timeAgo(new Date(time))
+        return timeAgo(new Date(time));
     }
     if (time === undefined) {
-        return ""
+        return "";
     }
-    if (time === '') {
-        return "now"
+    if (time === "") {
+        return "now";
     }
-    return timeAgo(Date.parse(time))
-}
+    return timeAgo(Date.parse(time));
+};
 
 const trackName: string = Astro.props.trackName;
 const artistName: string = Astro.props.artistName;
@@ -120,12 +119,7 @@ const playedAt: string | number | undefined = Astro.props.playedAt;
 </script>
 
 <div class="spotifyTrackCard">
-    <img
-        src={coverImageUrl}
-        width="120"
-        height="120"
-        alt={getCoverAlt(trackName, artistName)}
-    />
+    <img src={coverImageUrl} width="120" height="120" alt={getCoverAlt(trackName, artistName)} />
     <div>
         <h3>{artistName}</h3>
         <p>{trackName}</p>

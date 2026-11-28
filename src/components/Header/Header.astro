@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import headshot from '../../../public/img/headshot.png';
+import headshot from "../../../public/img/headshot.png";
 ---
 
 <header>
@@ -11,7 +11,7 @@ import headshot from '../../../public/img/headshot.png';
         <strong>Pilz Ireland</strong> - Graduate Software Development Engineer <br />
         <strong>UCC</strong> - BSc Computer Science (1.1)
     </p>
-    <Image src={headshot} alt="My headshot" loading="eager" fetchpriority="high"/>
+    <Image src={headshot} alt="My headshot" loading="eager" fetchpriority="high" />
 </header>
 
 <style>
@@ -26,7 +26,7 @@ import headshot from '../../../public/img/headshot.png';
 
     @media only screen and (max-width: 900px) {
         header {
-            grid-template-areas: 
+            grid-template-areas:
                 "heading"
                 "subheading"
                 "headshot";
@@ -45,7 +45,8 @@ import headshot from '../../../public/img/headshot.png';
         margin-left: 2rem;
     }
 
-    header h1, header p {
+    header h1,
+    header p {
         color: var(--light-text-color);
     }
 
@@ -63,7 +64,8 @@ import headshot from '../../../public/img/headshot.png';
     }
 
     @media only screen and (max-width: 900px) {
-        header > h1, header > p {
+        header > h1,
+        header > p {
             margin-left: 0px;
         }
     }

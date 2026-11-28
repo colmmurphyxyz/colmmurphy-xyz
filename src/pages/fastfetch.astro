@@ -7,19 +7,20 @@ import Layout from "../layouts/Layout.astro";
     h1 {
         margin: 0;
     }
-    h1, p {
+    h1,
+    p {
         color: var(--light-text-color);
         text-align: center;
     }
 </style>
 
 <Layout>
-    <link slot="link-canonical" rel="canonical" href="https://colmmurphy.xyz/fastfetch"/>
+    <link slot="link-canonical" rel="canonical" href="https://colmmurphy.xyz/fastfetch" />
     <meta slot="og-url" property="og:url" content="https://colmmurphy.xyz/fastfetch" />
 
     <h1>Fetch</h1>
     <p>fastfetch of the server that hosts this site.</p>
     <FastFetchDisplay server:defer>
         <div style="min-height: 100vh;" slot="fallback" />
-	</FastFetchDisplay>
+    </FastFetchDisplay>
 </Layout>

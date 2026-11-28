@@ -4,7 +4,7 @@ import { getCurrentAndRecentTracks } from "../../api/spotify/spotify-api";
 import { Track } from "../../api/spotify/types";
 import SpotifyTrackCard from "./SpotifyTrackCard.astro";
 
-function filterRepeats<T>(arr: T[], eq: (a: T, b: T) => boolean ): T[] {
+function filterRepeats<T>(arr: T[], eq: (a: T, b: T) => boolean): T[] {
     let filtered: T[] = [];
     for (const item of arr) {
         if (filtered.length === 0 || !eq(item, filtered[filtered.length - 1])) {
@@ -97,25 +97,22 @@ const history = filterRepeats(tracks, (a, b) => a.track.id === b.track.id);
         right: 0;
         background: linear-gradient(to left, #000, transparent);
     }
-
 </style>
 
 <h2>What I've been listening to</h2>
 <div class="scroll-wrapper">
     <ul id="spotifyHistory">
-            {
-            history.map(({track, playedAt}, idx) => (
-                <li>
-                    <SpotifyTrackCard
-                        track={track}
-                        trackName={track.name}
-                        artistName={track.artists[0].name}
-                        coverImageUrl={smallestAcceptableImage(track, 120, 120)}
-                        playedAt={playedAt}
-                    />
-                </li>
-            ))
-        }
+        {history.map(({ track, playedAt }, idx) => (
+            <li>
+                <SpotifyTrackCard
+                    track={track}
+                    trackName={track.name}
+                    artistName={track.artists[0].name}
+                    coverImageUrl={smallestAcceptableImage(track, 120, 120)}
+                    playedAt={playedAt}
+                />
+            </li>
+        ))}
     </ul>
     <div class="fade fade-left" />
     <div class="fade fade-right" />
@@ -131,39 +128,39 @@ const history = filterRepeats(tracks, (a, b) => a.track.id === b.track.id);
         mouseDown = true;
         startX = e.pageX - slider.offsetLeft;
         scrollLeft = slider.scrollLeft;
-    }
+    };
 
     const stopDragging = (e: MouseEvent) => {
         mouseDown = false;
-    }
+    };
 
     const move = (e: MouseEvent) => {
         e.preventDefault();
         if (!mouseDown) return;
         const x = e.pageX - slider.offsetLeft;
         const scroll = x - startX;
-        slider.scrollLeft = scrollLeft - scroll
-    }
+        slider.scrollLeft = scrollLeft - scroll;
+    };
 
     // Add the event listeners
-    slider.addEventListener('mousemove', move, false);
-    slider.addEventListener('mousedown', startDragging, false);
-    slider.addEventListener('mouseup', stopDragging, false);
-    slider.addEventListener('mouseleave', stopDragging, false);
+    slider.addEventListener("mousemove", move, false);
+    slider.addEventListener("mousedown", startDragging, false);
+    slider.addEventListener("mouseup", stopDragging, false);
+    slider.addEventListener("mouseleave", stopDragging, false);
 
-    const container = document.getElementById('spotifyHistory') as HTMLUListElement;
-    const fadeLeft = document.querySelector('.fade-left')! as HTMLDivElement;
-    const fadeRight = document.querySelector('.fade-right')! as HTMLDivElement  ;
+    const container = document.getElementById("spotifyHistory") as HTMLUListElement;
+    const fadeLeft = document.querySelector(".fade-left")! as HTMLDivElement;
+    const fadeRight = document.querySelector(".fade-right")! as HTMLDivElement;
 
     function updateFades() {
         const maxScroll = container.scrollWidth - container.clientWidth;
-    
-        fadeLeft.style.opacity = container.scrollLeft > 0 ? '1' : '0';
-        fadeRight.style.opacity = container.scrollLeft < maxScroll ? '1' : '0';
+
+        fadeLeft.style.opacity = container.scrollLeft > 0 ? "1" : "0";
+        fadeRight.style.opacity = container.scrollLeft < maxScroll ? "1" : "0";
     }
 
-    container.addEventListener('scroll', updateFades);
-    window.addEventListener('resize', updateFades);
+    container.addEventListener("scroll", updateFades);
+    window.addEventListener("resize", updateFades);
 
     // Run on load
     updateFades();
