@@ -1,29 +1,12 @@
----
-export const prerender = false;
-import { timeAgo } from "./time-formatting";
-
-const getCoverAlt = (name: string, artist: string): string => `Cover art for ${name} by ${artist}`;
-
-const getPlayedTimeString = (time: typeof playedAt): string => {
-    if (typeof time === "number") {
-        return timeAgo(new Date(time));
-    }
-    if (time === undefined) {
-        return "";
-    }
-    if (time === "") {
-        return "now";
-    }
-    return timeAgo(Date.parse(time));
-};
-
-const trackName: string = Astro.props.trackName;
-const artistName: string = Astro.props.artistName;
-const coverImageUrl: string = Astro.props.coverImageUrl;
-const playedAt: string | number | undefined = Astro.props.playedAt;
----
-
 <style>
+    .spotifyTrackCard > div.placeholder {
+        margin: 0 auto;
+        /* border-radius: 8px; */
+        width: 120px;
+        height: 120px;
+        background-color: var(--placeholder-background-color);
+        pointer-events: none;
+    }
     /* Background */
     .spotifyTrackCard {
         --stc-border-length: 48px;
@@ -74,10 +57,6 @@ const playedAt: string | number | undefined = Astro.props.playedAt;
         user-select: none; /* Standard */
     }
 
-    .spotifyTrackCard * {
-        /* outline: 1px solid pink; */
-    }
-
     .spotifyTrackCard > img {
         margin: 0 auto;
         pointer-events: none;
@@ -110,19 +89,11 @@ const playedAt: string | number | undefined = Astro.props.playedAt;
     }
 </style>
 
-<script>
-    document.querySelectorAll(".spotifyTrackCard > img").forEach((img) => {
-        img.addEventListener("load", () => {
-            img.classList.add("loaded");
-        });
-    });
-</script>
-
 <div class="spotifyTrackCard">
-    <img src={coverImageUrl} width="120" height="120" alt={getCoverAlt(trackName, artistName)} />
+    <div class="placeholder"></div>
     <div>
-        <h3>{artistName}</h3>
-        <p>{trackName}</p>
+        <h3>...</h3>
+        <p>...</p>
     </div>
-    <p>{getPlayedTimeString(playedAt)}</p>
+    <p>...</p>
 </div>
