@@ -18,9 +18,9 @@
         "preview": "astro preview"
     },
     "dependencies": {
-        "@astrojs/node": "11.1.6",
+        "@astrojs/node": "11.1.14",
         "@fingerprintjs/fingerprintjs": "5.2.0",
-        "astro": "7.3.5"
+        "astro": "7.4.13"
     },
     "devDependencies": {
         "eslint": "10.16.0",
