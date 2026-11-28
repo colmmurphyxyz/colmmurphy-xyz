@@ -5,10 +5,23 @@ import { timeAgo } from "./time-formatting";
 const getCoverAlt = (name: string, artist: string): string =>
     `Cover art for ${name} by ${artist}`;
 
+const getPlayedTimeString = (time: typeof playedAt): string => {
+    if (typeof time === "number") {
+        return timeAgo(new Date(time))
+    }
+    if (time === undefined) {
+        return ""
+    }
+    if (time === '') {
+        return "now"
+    }
+    return timeAgo(Date.parse(time))
+}
+
 const trackName: string = Astro.props.trackName;
 const artistName: string = Astro.props.artistName;
 const coverImageUrl: string = Astro.props.coverImageUrl;
-const playedAt: string = Astro.props.playedAt;
+const playedAt: string | number | undefined = Astro.props.playedAt;
 ---
 
 <style>
@@ -117,5 +130,5 @@ const playedAt: string = Astro.props.playedAt;
         <h3>{artistName}</h3>
         <p>{trackName}</p>
     </div>
-    <p>{playedAt === "" ? "now" : timeAgo(Date.parse(playedAt))}</p>
+    <p>{getPlayedTimeString(playedAt)}</p>
 </div>

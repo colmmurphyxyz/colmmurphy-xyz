@@ -8,16 +8,14 @@ const units = [
     { label: "s", seconds: 1 },
 ];
 
-// 2025-07-19T19:53:46.328Z
-
 export const timeAgo = (date: Date | number) => {
-    const time = Math.floor((new Date().valueOf() - new Date(date).valueOf()) / 1000);
+    const time = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
     const { interval, unit } = calculateTimeDifference(time);
     return `${interval}${unit}`;
 };
 
 const calculateTimeDifference = (time: number) => {
-    for (let { label, seconds } of units) {
+    for (const { label, seconds } of units) {
         const interval = Math.floor(time / seconds);
         if (interval >= 1) {
             return {
