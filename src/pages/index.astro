@@ -4,7 +4,6 @@ import Header from "../components/Header/Header.astro";
 import QuickLinksList from "../components/QuickLinks/QuickLinksList.astro";
 import ProjectsList from "../components/Projects/ProjectsList.astro";
 import SpotifyHistory from "../components/SpotifyHistory/SpotifyHistory.astro";
-import LastFmHistory from "../components/LastFMHistory/LastFMHistory.astro";
 import GenericMusicHistory from "../components/MusicHistory/GenericMusicHistory.astro";
 ---
 
@@ -15,12 +14,10 @@ import GenericMusicHistory from "../components/MusicHistory/GenericMusicHistory.
     <Header />
     <QuickLinksList />
     <hr />
-    <LastFmHistory server:defer>
+    <SpotifyHistory server:defer>
         <GenericMusicHistory slot="fallback" />
-    </LastFmHistory>
+    </SpotifyHistory>
     <hr />
-    <!-- <h2>Projects I've worked on</h2>
-	<hr /> -->
     <ProjectsList />
 </Layout>
 
